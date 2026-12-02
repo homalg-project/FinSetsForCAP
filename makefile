@@ -70,11 +70,6 @@ test-gap_to_julia:
 		else \
 			echo "CAP_project.jl already exists, skipping clone."; \
 		fi; \
-		if [ ! -d "$$HOME/.gap/pkg/CategoricalTowers" ]; then \
-			git clone --depth 1 -vv https://github.com/homalg-project/CategoricalTowers.git "$$HOME/.gap/pkg/CategoricalTowers"; \
-		else \
-			echo "CategoricalTowers already exists, skipping clone."; \
-		fi; \
 		for pkg in CAP MonoidalCategories CartesianCategories Toposes FinSetsForCAP; do \
 			julia -e "using Pkg; Pkg.develop(path = homedir() * \"/.julia/dev/CAP_project.jl/$${pkg}\")"; \
 		done; \
@@ -86,6 +81,3 @@ test-gap_to_julia:
 		done'
 
 ci-test: test-basic-spacing test-spacing test-doc test-with-coverage test-with-coverage-without-precompiled-code test-gap_to_julia
-
-match_tests_to_examples:
-	python3 $$([ -f ../dev/match_tst_to_examples.py ] && echo ../dev/match_tst_to_examples.py || echo dev/match_tst_to_examples.py) .
