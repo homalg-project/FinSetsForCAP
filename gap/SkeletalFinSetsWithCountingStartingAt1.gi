@@ -175,6 +175,8 @@ InstallMethod( SkeletalCategoryOfFiniteSetsWithCountingStartingAt1,
         
         sFinSets1!.supports_empty_limits := true;
         
+        SetIsLocallyFiniteCategory( sFinSets1, true );
+        
         SetIsSkeletalCategory( sFinSets1, true );
         
         SetIsCategoryWithDecidableLifts( sFinSets1, true );

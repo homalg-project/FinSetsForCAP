@@ -17,6 +17,8 @@ InstallMethod( CategoryOfFiniteSets,
     
     FinSets!.supports_empty_limits := true;
     
+    SetIsLocallyFiniteCategory( FinSets, true );
+    
     SetIsCategoryWithDecidableLifts( FinSets, true );
     SetIsCategoryWithDecidableColifts( FinSets, true );
     
