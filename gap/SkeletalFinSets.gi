@@ -38,6 +38,8 @@ InstallMethod( SkeletalCategoryOfFiniteSets,
     # this is a workhorse category -> no logic and caching only via IsIdenticalObj
     CapCategorySwitchLogicOff( cat );
     
+    SetIsLocallyFiniteCategory( cat, true );
+    
     SetIsSkeletalCategory( cat, true );
     
     SetIsCategoryWithDecidableLifts( cat, true );
